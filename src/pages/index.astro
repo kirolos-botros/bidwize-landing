@@ -28,7 +28,9 @@ const faqs = [
   { q: 'What does being a design partner involve?', a: 'A kickoff call, then using BidWize on a few real bids and telling us honestly what works and what doesn’t. In return you get free access while we build, and we set up your rate book with you.' },
 ];
 
-const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
+// Applications go to the "BidWize design partners" Google Form (responses live in Google Forms/Sheets).
+const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT
+  ?? 'https://docs.google.com/forms/d/e/1FAIpQLSdOso1g-W-jEGvv5VNH8unoESl6HVKZy6qAYATgKYN0FnWIZQ/formResponse';
 const callUrl = import.meta.env.PUBLIC_CALL_URL ?? '';
 ---
 <Base>
@@ -300,6 +302,7 @@ const callUrl = import.meta.env.PUBLIC_CALL_URL ?? '';
             <option>Over $10M</option>
           </select>
         </label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
         <button class="btn solid" type="submit">Apply to be a design partner</button>
         {callUrl && <a class="btn ghost" href={callUrl} target="_blank" rel="noopener">Or book a 15-min call ↗</a>}
         <p class="status" role="status" aria-live="polite"></p>
@@ -323,19 +326,35 @@ const callUrl = import.meta.env.PUBLIC_CALL_URL ?? '';
       return;
     }
     const endpoint = form.dataset.endpoint;
+    const btn = form.querySelector('button') as HTMLButtonElement;
+    const done = () => {
+      form.reset();
+      status.textContent = 'Thanks! We’ll reach out within a few days to set up a call.';
+      status.classList.add('ok');
+    };
+    // Bots fill the hidden field; show success but send nothing.
+    if ((form.elements.namedItem('_gotcha') as HTMLInputElement).value) return done();
     if (!endpoint) {
       status.textContent = 'Signups aren’t connected yet. This is a preview.';
       status.classList.add('err');
       return;
     }
-    const btn = form.querySelector('button') as HTMLButtonElement;
+    // Map our fields to the Google Form's question IDs.
+    const fields: Record<string, string> = {
+      name: 'entry.182006018',
+      company: 'entry.46195565',
+      email: 'entry.864966438',
+      volume: 'entry.307958588',
+    };
+    const body = new URLSearchParams();
+    for (const [key, entry] of Object.entries(fields)) {
+      body.append(entry, String(new FormData(form).get(key) ?? ''));
+    }
     btn.disabled = true;
     try {
-      const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      status.textContent = 'Thanks! We’ll reach out within a few days to set up a call.';
-      status.classList.add('ok');
+      // Google Forms doesn't allow reading the response cross-origin, so a sent request counts as success.
+      await fetch(endpoint, { method: 'POST', mode: 'no-cors', body });
+      done();
     } catch {
       status.textContent = 'Something went wrong. Please try again.';
       status.classList.add('err');
