@@ -1,6 +1,6 @@
 :root{
   --bg:#f5f3ee;--fg:#141414;--mute:#6b6862;--line:#dedad0;--card:#fff;--soft:#ecE9e1;
-  --acc:#ff6a1a;--acc-ink:#141414;--ok:#1f8a5b;
+  --acc:#0a9d5a;--acc-ink:#000;--ok:#0a9d5a;
   --grid:#00000010;
   --r:14px;
   --mono:ui-monospace,"SF Mono",Menlo,monospace;
@@ -8,7 +8,7 @@
 }
 [data-theme=dark]{
   --bg:#0f0f0e;--fg:#f2f0ea;--mute:#8f8c85;--line:#2a2927;--card:#171716;--soft:#1d1d1b;
-  --acc:#ff7a33;--acc-ink:#0f0f0e;--ok:#3ccf8e;--grid:#ffffff0d;
+  --acc:#3dff9e;--acc-ink:#000;--ok:#3dff9e;--grid:#ffffff0d;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
