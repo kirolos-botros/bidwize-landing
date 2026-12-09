@@ -3,15 +3,17 @@
   --acc:#0a9d5a;--acc-ink:#000;--ok:#0a9d5a;
   --grid:#00000010;
   --r:14px;
+  color-scheme:light;
   --mono:ui-monospace,"SF Mono",Menlo,monospace;
   --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 [data-theme=dark]{
   --bg:#0f0f0e;--fg:#f2f0ea;--mute:#8f8c85;--line:#2a2927;--card:#171716;--soft:#1d1d1b;
   --acc:#3dff9e;--acc-ink:#000;--ok:#3dff9e;--grid:#ffffff0d;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
 a{color:inherit}
 img,svg{display:block}
