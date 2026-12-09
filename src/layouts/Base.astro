@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+interface Props { title?: string; description?: string }
+const {
+  title = 'BidWize — estimates from the walkthrough',
+  description = 'BidWize turns site photos, voice notes and your own labor rates into a line-item estimate. Built for contractors doing under $10M a year.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+      else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" aria-label="BidWize home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="brand-bg"/><path d="M8 20V8h7a3.5 3.5 0 0 1 0 7H8m7 0h1.5a3.5 3.5 0 0 1 0 7H8" fill="none" class="brand-b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>BidWize</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#how">How it works</a>
+      <a href="/#features">Features</a>
+      <a href="/#roadmap">What’s next</a>
+      <a href="/#about">About</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn solid" href="/#partner">Get early access</a>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <span>© {year} BidWize</span>
+    <span class="mono">Estimating for small contractors</span>
+  </footer>
+  <script is:inline>
+    document.getElementById('theme').addEventListener('click', () => {
+      const d = document.documentElement;
+      d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', d.dataset.theme); } catch {}
+    });
+  </script>
+</body>
+</html>
