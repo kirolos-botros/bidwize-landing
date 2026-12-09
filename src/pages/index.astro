@@ -14,20 +14,22 @@ const usd = (n: number) => '$' + n.toLocaleString('en-US');
 
 const steps = [
   { t: 'Walk the job', d: 'Snap photos, record voice notes, jot what the owner wants. Same walkthrough you already do.' },
-  { t: 'Upload it all', d: 'Drop in photos, audio, notes and any drawings. BidWize pulls out rooms, square footage and scope.' },
-  { t: 'Your rates applied', d: 'Each line is priced from your own rate book, your subs and your past jobs, not national averages.' },
-  { t: 'Review and send', d: 'Every line shows where its number came from. Adjust what you want and send a clean proposal.' },
+  { t: 'Upload it all', d: 'Drop in photos, audio and notes, plus a floor plan or phone LiDAR scan if you have one. BidWize drafts the scope and quantities.' },
+  { t: 'Check the quantities', d: 'You confirm the measurements and the scope. Nothing gets priced off a guess.' },
+  { t: 'Priced and sent', d: 'Every line is priced from your own subs and rates and shows where its number came from. Adjust anything, then send a clean proposal.' },
 ];
 
 const faqs = [
-  { q: 'Where do the prices come from?', a: 'From you. BidWize prices work using the rates you enter for your crew and subs, plus what your past jobs actually cost. Every line shows its source so you can check it.' },
-  { q: 'Do I have to change how I estimate?', a: 'No. Keep walking jobs the way you do now. BidWize takes the photos, notes and voice memos you already capture and does the first pass of the estimate for you.' },
+  { q: 'Can it really measure a house from photos?', a: 'Not on its own, and we won’t pretend it can. Photos and voice notes tell BidWize what work is in scope. Quantities come from your notes, a floor plan or a LiDAR scan from your phone, and you confirm them before anything is priced.' },
+  { q: 'Where do the prices come from?', a: 'From you. BidWize prices work using what your crew and subs actually charge, plus what your past jobs actually cost. Every line shows its source so you can check it.' },
+  { q: 'Do I have to type in all my rates?', a: 'No. Upload a few old bids, sub quotes or the spreadsheet you already keep, and BidWize pulls out your subs, trades and rates for you to review.' },
   { q: 'What kinds of projects does it handle?', a: 'The first release focuses on residential remodels: kitchens, baths, flooring, paint and full-house renovations. Estimating new builds from a plan set is coming next.' },
-  { q: 'Who sees my numbers?', a: 'Your rates, clients and job history are yours. They are used to build your estimates and are never shared with other contractors.' },
-  { q: 'When can I use it, and what will it cost?', a: 'We are opening BidWize to a small group of contractors first. Join the waitlist and we will reach out with access and pricing before launch.' },
+  { q: 'Who sees my numbers?', a: 'Your rates, subs, clients and job history are yours. They are used to build your estimates and are never shared with other contractors.' },
+  { q: 'What does being a design partner involve?', a: 'A kickoff call, then using BidWize on a few real bids and telling us honestly what works and what doesn’t. In return you get free access while we build, and we set up your rate book with you.' },
 ];
 
 const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
+const callUrl = import.meta.env.PUBLIC_CALL_URL ?? '';
 ---
 <Base>
   <section class="hero">
@@ -35,9 +37,9 @@ const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
       <div>
         <span class="eyebrow">For contractors under $10M a year</span>
         <h1>Walk the job.<br />Get the <em>estimate.</em></h1>
-        <p class="lede">BidWize turns your site photos, voice notes and <b>your own labor rates</b> into a line-item estimate, so you spend your evenings on something other than spreadsheets.</p>
+        <p class="lede">BidWize turns your walkthrough photos, voice notes and <b>what your subs actually charge</b> into a first-draft, line-item estimate. You check the quantities. It does the pricing and the paperwork.</p>
         <div class="cta">
-          <a class="btn solid" href="#waitlist">Join the waitlist</a>
+          <a class="btn solid" href="#partner">Become a design partner</a>
           <a class="btn ghost" href="#how">See how it works</a>
         </div>
       </div>
@@ -50,7 +52,7 @@ const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
         <div class="inputs" aria-label="Inputs">
           <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>42 photos</span>
           <span class="chip"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>3 voice notes</span>
-          <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg>Owner notes</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 12h9V3M12 12v9"/></svg>Floor plan</span>
         </div>
         <ul class="lines">
           {lines.map((l) => (
@@ -75,7 +77,7 @@ const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
         <span class="mono">01 / How it works</span>
         <div>
           <h2>From walkthrough to proposal without the late night.</h2>
-          <p>You already gather everything an estimate needs when you walk a job. BidWize does the tedious part: measuring, listing and pricing.</p>
+          <p>You already gather everything an estimate needs when you walk a job. BidWize does the tedious part, and you stay in control of the numbers.</p>
         </div>
       </div>
       <div class="steps">
@@ -90,40 +92,59 @@ const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
     </div>
   </section>
 
+  <section class="block" id="rates">
+    <div class="container import">
+      <div>
+        <span class="mono">02 / Getting started</span>
+        <h2 style="margin-top:16px">Start with the bids you already have.</h2>
+        <p class="lede" style="margin-top:16px">Your rates are the whole point, and nobody wants to type in 200 of them. Upload a few old bids, sub quotes or your pricing spreadsheet. BidWize pulls out your subs, their trades and what they charge, and you review it once.</p>
+      </div>
+      <div class="flow" aria-label="Old bids become a rate book">
+        <div class="docs">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Henderson_bath_bid.pdf</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Rodriguez_flooring_quote.pdf</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 10h18M9 5v14"/></svg>my_rates_2025.xlsx</span>
+        </div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <table class="rates card-table" aria-label="Example rate book">
+          <thead><tr><th>Sub</th><th>Trade</th><th>Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Rodriguez Flooring</td><td>LVP install</td><td>$2.00 / sf</td></tr>
+            <tr><td>Henderson Tile</td><td>Shower tile</td><td>$14.50 / sf</td></tr>
+            <tr><td>Your crew</td><td>Demo</td><td>$620 / day</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="features">
     <div class="container">
       <div class="sec-head">
-        <span class="mono">02 / What you get</span>
+        <span class="mono">03 / What you get</span>
         <div>
           <h2>An estimator that knows your numbers.</h2>
-          <p>Generic cost books don't know what your flooring guy charges. BidWize does, because you tell it once and it remembers.</p>
+          <p>Generic cost books don’t know what your flooring guy charges. BidWize does, because it learns from your own bids.</p>
         </div>
       </div>
       <div class="features">
         <article class="feat">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 11h8M8 15h8M8 7h4"/></svg></div>
-          <h3>Estimates from the walkthrough</h3>
-          <p>Upload photos, voice memos and notes. BidWize builds the scope and a priced, line-item estimate you can edit.</p>
-          <ul><li>Reads photos and transcribes voice notes</li><li>Every number traces back to a source</li><li>Export a clean proposal for the owner</li></ul>
-        </article>
-        <article class="feat">
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M9 6v12"/></svg></div>
-          <h3>Your rate book</h3>
-          <p>One place for what your crew and subs actually charge, by trade and unit.</p>
-          <table class="rates" aria-label="Example rate book">
-            <thead><tr><th>Trade</th><th>Unit</th><th>Rate</th></tr></thead>
-            <tbody>
-              <tr><td>Flooring install</td><td>sf</td><td>$2.00</td></tr>
-              <tr><td>Drywall hang + tape</td><td>sf</td><td>$1.85</td></tr>
-              <tr><td>Interior paint</td><td>sf</td><td>$1.25</td></tr>
-            </tbody>
-          </table>
+          <h3>A first draft from the walkthrough</h3>
+          <p>Upload photos, voice memos and notes. BidWize drafts the scope and a priced, line-item estimate you can edit.</p>
+          <ul><li>Transcribes voice notes, reads photos for scope</li><li>Quantities from your notes, floor plan or LiDAR scan</li><li>You confirm before anything is priced</li></ul>
         </article>
         <article class="feat">
           <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c1.8.6 2.7 2.2 3 5"/></svg></div>
-          <h3>Clients and jobs in one place</h3>
-          <p>Keep owners, addresses, bids and follow-ups together instead of across texts, email and a notebook.</p>
-          <ul><li>Bid status from walkthrough to signed</li><li>Notes and files attached to every job</li></ul>
+          <h3>Your subs and their rates</h3>
+          <p>One list of the subs you trust, what trades they cover, how to reach them and what they charge, built from your old bids.</p>
+          <ul><li>Rates by trade and unit, per sub</li><li>Imported from bids, quotes and spreadsheets</li><li>Updated as new quotes come in</li></ul>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3"/><path d="M3 12h18"/></svg></div>
+          <h3>Jobs and clients stay organized</h3>
+          <p>Every estimate keeps its owner, address, photos, notes and bid status together, so nothing lives in a text thread.</p>
+          <ul><li>Bid status from walkthrough to signed</li><li>Files and notes attached to every job</li></ul>
         </article>
         <article class="feat">
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
@@ -141,9 +162,9 @@ const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
         <div>
           <span class="tag">Coming next</span>
           <h2 style="margin-top:14px">New builds, straight from the plan set.</h2>
-          <p>Upload a drawing set and BidWize will run the takeoff (walls, drywall, fixtures, devices) and price it with the same rate book.</p>
+          <p>Upload a drawing set and BidWize will run the takeoff (walls, drywall, fixtures, devices) and price it with the same subs and rates.</p>
         </div>
-        <a class="btn solid" href="#waitlist">Get early access</a>
+        <a class="btn solid" href="#partner">Get early access</a>
       </div>
     </div>
   </section>
@@ -151,7 +172,7 @@ const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
   <section class="block">
     <div class="container">
       <div class="sec-head">
-        <span class="mono">03 / Who it's for</span>
+        <span class="mono">04 / Who it's for</span>
         <div><h2>Built for the GC who still does the estimating.</h2></div>
       </div>
       <div class="fit">
@@ -160,7 +181,7 @@ const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
           <ul>
             <li>Run a remodel or residential GC business doing under $10M a year</li>
             <li>Do your own walkthroughs and estimates, often after hours</li>
-            <li>Know your subs' rates but keep them in your head or a spreadsheet</li>
+            <li>Know your subs’ rates but keep them in your head or a spreadsheet</li>
           </ul>
         </div>
         <div>
@@ -174,10 +195,23 @@ const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
     </div>
   </section>
 
+  <section class="block" id="about">
+    <div class="container founder">
+      <img src="/img/kirolos.webp" alt="Kirolos Botros" width="256" height="256" loading="lazy" />
+      <div>
+        <span class="mono">05 / Who’s building it</span>
+        <h2 style="margin-top:16px">Built by someone who’s been on the jobsite.</h2>
+        <p class="lede" style="margin-top:16px">“I started as a field engineer and project manager, then spent years building and selling software for construction teams, most recently AI agents. I’ve watched good contractors lose their evenings to spreadsheets and lose jobs to slow bids. BidWize is the tool I wish they had.”</p>
+        <p class="mono">Kirolos Botros, founder · BSc Civil Engineering, Cal Poly Pomona · Hensel Phelps · Plant Prefab</p>
+        <p style="margin-top:20px"><a class="btn ghost" href="https://www.linkedin.com/in/kirolosbotros" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="faq">
     <div class="container">
       <div class="sec-head">
-        <span class="mono">04 / FAQ</span>
+        <span class="mono">06 / FAQ</span>
         <div><h2>Questions contractors ask.</h2></div>
       </div>
       <div class="faq">
@@ -191,12 +225,31 @@ const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
     </div>
   </section>
 
-  <section class="block" id="waitlist">
+  <section class="block" id="partner">
     <div class="container wait">
       <div>
-        <span class="mono">05 / Early access</span>
-        <h2 style="margin-top:16px">Get on the list.</h2>
-        <p class="lede" style="margin-top:16px">We're starting with a small group of contractors and building BidWize around how they actually bid. Tell us a bit about your business and we'll be in touch.</p>
+        <span class="mono">07 / Design partners</span>
+        <h2 style="margin-top:16px">Help shape BidWize.</h2>
+        <p class="lede" style="margin-top:16px">We’re working closely with our first 10 contractors and building BidWize around how they actually bid.</p>
+        <div class="deal">
+          <div>
+            <h3>You get</h3>
+            <ul>
+              <li>Free access while we build</li>
+              <li>Your rate book set up with you from your old bids</li>
+              <li>A direct line to the founder</li>
+              <li>Real say in what gets built next</li>
+            </ul>
+          </div>
+          <div>
+            <h3>We ask</h3>
+            <ul>
+              <li>A 30-minute kickoff call</li>
+              <li>Try it on a few real bids</li>
+              <li>Honest feedback</li>
+            </ul>
+          </div>
+        </div>
       </div>
       <form class="form" id="waitlist-form" data-endpoint={endpoint} novalidate>
         <div class="row">
@@ -204,30 +257,19 @@ const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
           <label>Company<input name="company" autocomplete="organization" /></label>
         </div>
         <label>Email<input name="email" type="email" autocomplete="email" required /></label>
-        <div class="row">
-          <label>Annual volume
-            <select name="volume">
-              <option value="">Select…</option>
-              <option>Under $1M</option>
-              <option>$1M–$3M</option>
-              <option>$3M–$10M</option>
-              <option>Over $10M</option>
-            </select>
-          </label>
-          <label>Main work
-            <select name="work">
-              <option value="">Select…</option>
-              <option>Remodels</option>
-              <option>New residential</option>
-              <option>Light commercial</option>
-              <option>Specialty trade</option>
-            </select>
-          </label>
-        </div>
-        <label>How do you estimate today? <textarea name="notes" rows="3" placeholder="Spreadsheets, software, back of a napkin…"></textarea></label>
-        <button class="btn solid" type="submit">Join the waitlist</button>
+        <label>Annual volume
+          <select name="volume">
+            <option value="">Select…</option>
+            <option>Under $1M</option>
+            <option>$1M–$3M</option>
+            <option>$3M–$10M</option>
+            <option>Over $10M</option>
+          </select>
+        </label>
+        <button class="btn solid" type="submit">Apply to be a design partner</button>
+        {callUrl && <a class="btn ghost" href={callUrl} target="_blank" rel="noopener">Or book a 15-min call ↗</a>}
         <p class="status" role="status" aria-live="polite"></p>
-        <p class="note">No spam. We'll only email you about BidWize access.</p>
+        <p class="note">No spam. We’ll only email you about BidWize.</p>
       </form>
     </div>
   </section>
@@ -258,7 +300,7 @@ const endpoint = import.meta.env.PUBLIC_WAITLIST_ENDPOINT ?? '';
       const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
-      status.textContent = 'You’re on the list. We’ll be in touch soon.';
+      status.textContent = 'Thanks! We’ll reach out within a few days to set up a call.';
       status.classList.add('ok');
     } catch {
       status.textContent = 'Something went wrong. Please try again.';
