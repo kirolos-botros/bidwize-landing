@@ -127,6 +127,16 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.035em;font-w
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 24px;font-size:14px;color:var(--mute)}
 
 
+/* roadmap */
+.roadmap{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:16px;align-items:start}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.phase.now{border-color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
+.phase.now .tag{background:var(--acc);color:var(--acc-ink)}
+.phase h3{margin:16px 0 14px;font-size:20px;letter-spacing:-.02em;font-weight:600}
+.phase ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.phase li{font-size:14.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.phase li b{display:block;color:var(--fg);font-weight:500;font-size:15.5px;margin-bottom:2px}
+
 /* rate import */
 .import{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .flow{display:grid;gap:14px;justify-items:center}
@@ -151,7 +161,7 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.035em;font-w
 
 /* responsive */
 @media (max-width:960px){
-  .hero .container,.wait,.import{grid-template-columns:1fr}
+  .hero .container,.wait,.import,.roadmap{grid-template-columns:1fr}
   .founder{grid-template-columns:160px 1fr;gap:28px}
   .founder img{width:160px;height:160px}
   .steps{grid-template-columns:1fr 1fr}
